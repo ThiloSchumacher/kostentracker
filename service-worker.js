@@ -1,12 +1,10 @@
-const CACHE_NAME = 'kostentracker-v1';
+const CACHE_NAME = 'kostentracker-v3';
 const FILES_TO_CACHE = [
   './',
   './index.html',
   './style.css',
   './script.js',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './manifest.json'
 ];
 
 // Beim Installieren alle Dateien herunterladen und cachen
