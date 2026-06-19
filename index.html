@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kostentracker</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#28a745" />
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💰 Kostentracker</h1>
+            <div class="subtitle">Jordis & Thilo</div>
+        </div>
+
+        <!-- Zusammenfassung -->
+        <div class="summary" id="summaryArea">
+            <div class="balance-row">
+                <span class="label"><span class="badge jordis"></span> Jordis hat bezahlt</span>
+                <span id="jordisPaid">0,00 €</span>
+            </div>
+            <div class="balance-row">
+                <span class="label"><span class="badge thilo"></span> Thilo hat bezahlt</span>
+                <span id="thiloPaid">0,00 €</span>
+            </div>
+            <div class="verdict" id="verdict">
+                Noch keine Ausgaben erfasst.
+            </div>
+        </div>
+
+        <!-- Formular für neue Ausgabe -->
+        <div class="add-form">
+            <div class="form-row">
+                <input type="text" id="expenseName" placeholder="Name (z.B. Einkauf)" required />
+                <input type="number" id="expenseAmount" placeholder="Betrag (€)" step="0.01" min="0.01" required />
+            </div>
+            <div class="form-row payer-select">
+                <div class="payer-btn selected jordis" id="payerJordis" onclick="selectPayer('jordis')">Jordis</div>
+                <div class="payer-btn" id="payerThilo" onclick="selectPayer('thilo')">Thilo</div>
+            </div>
+            <button class="add-btn" onclick="addExpense()">+ Hinzufügen</button>
+        </div>
+
+        <!-- Einzelposten-Liste -->
+        <div class="expense-list" id="expenseList">
+            <div class="empty-state" id="emptyState">
+                <div class="icon">📝</div>
+                <div>Noch keine Ausgaben erfasst.</div>
+                <div style="font-size:0.85rem">Füge deine erste Ausgabe hinzu!</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Alle Daten werden lokal auf deinem Handy gespeichert.
+        </div>
+    </div>
+
+    <script src="script.js"></script>    
+</body>
+</html>
